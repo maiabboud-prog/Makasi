@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقاسي — Makasi</title>
+
+    <!-- Google Fonts: Cairo (Arabic), Plus Jakarta Sans & Playfair Display (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'makasi-bg': '#FAF8F5',
+                        'makasi-surface': '#FFFFFF',
+                        'makasi-ink': '#1E1C1A',
+                        'makasi-muted': '#635C54',
+                        'makasi-accent': '#B88E5A',
+                        'makasi-accent-dark': '#A66A4C',
+                        'makasi-border': 'rgba(30, 28, 26, 0.08)',
+                        'makasi-soft': '#F2ECE4',
+                    },
+                    fontFamily: {
+                        'arabic': ['Cairo', 'sans-serif'],
+                        'latin': ['"Plus Jakarta Sans"', 'Cairo', 'sans-serif'],
+                        'serif': ['"Playfair Display"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base typography & smooth rendering */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FAF8F5;
+            color: #1E1C1A;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .font-en {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-size: 0.82em;
+            opacity: 0.88;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', Georgia, serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        /* Subtle scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Unified image system (homogeneous sizing by importance) */
+        .media-frame {
+            background-color: #F2ECE4;
+            border-radius: 20px;
+            border: 1px solid rgba(30, 28, 26, 0.08);
+            box-shadow: 0 24px 50px -20px rgba(30, 28, 26, 0.14), 0 8px 20px -10px rgba(184, 142, 90, 0.10);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .media-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .media-frame:hover img {
+            transform: scale(1.01);
+        }
+
+        .image-tier-primary {
+            aspect-ratio: 16 / 10;
+            min-height: 430px;
+        }
+
+        .image-tier-standard {
+            aspect-ratio: 4 / 3;
+            min-height: 280px;
+        }
+
+        .image-tier-large {
+            aspect-ratio: 16 / 10;
+            min-height: 360px;
+        }
+
+        .image-tier-small {
+            aspect-ratio: 4 / 3;
+            min-height: 200px;
+        }
+
+        .image-tier-avatar {
+            aspect-ratio: 4 / 3;
+            min-height: 140px;
+        }
+
+        .image-tier-compact {
+            aspect-ratio: 4 / 3;
+            min-height: 220px;
+        }
+
+        /* Glassmorphic floating accent frame for Hero */
+        .hero-glass-wrap {
+            position: relative;
+            padding: 10px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.75), rgba(242, 236, 228, 0.45));
+            border: 1px solid rgba(184, 142, 90, 0.25);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 30px 60px -24px rgba(30, 28, 26, 0.16);
+        }
+
+        /* Subtle frosted-glass border treatment for Privacy First */
+        .privacy-glass-wrap {
+            padding: 10px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 24px 48px -20px rgba(30, 28, 26, 0.12), inset 0 0 0 1px rgba(30, 28, 26, 0.06);
+            backdrop-filter: blur(14px);
+        }
+
+    </style>
+</head>
+<body class="bg-makasi-bg text-makasi-ink selection:bg-makasi-accent/20 selection:text-makasi-ink overflow-x-hidden">
+
+    <!-- =====================================================================
+         NAVIGATION BAR (Sticky, Minimalist, Responsive Mobile Menu)
+    ====================================================================== -->
+    <header class="sticky top-0 z-50 bg-makasi-bg/90 backdrop-blur-md border-b border-makasi-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <img src="logo.jpeg" alt="logo.jpeg - شعار Makasi" class="w-10 h-10 rounded-full object-cover border border-makasi-border">
+                <span class="font-editorial text-2xl font-semibold tracking-wide text-makasi-ink">Makasi</span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-makasi-muted">
+                <a href="#problem" class="hover:text-makasi-ink transition-colors">المشكلة</a>
+                <a href="#solution" class="hover:text-makasi-ink transition-colors">الحل</a>
+                <a href="#how-it-works" class="hover:text-makasi-ink transition-colors">كيف تعمل المنصة؟</a>
+                <a href="#privacy" class="hover:text-makasi-ink transition-colors">الخصوصية</a>
+                <a href="#ecosystem" class="hover:text-makasi-ink transition-colors">المنظومة المحلية</a>
+                <a href="#impact" class="hover:text-makasi-ink transition-colors">القيمة</a>
+                <a href="#join" class="px-5 py-2.5 rounded-full bg-makasi-ink text-white hover:bg-makasi-accent transition-colors text-xs font-semibold">
+                    انضم إلى مقاسي
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false"
+                class="lg:hidden p-2.5 rounded-xl border border-makasi-border bg-white text-makasi-ink hover:border-makasi-accent transition-colors">
+                <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-makasi-border px-6 py-5 space-y-3">
+            <a href="#problem" class="mobile-nav-link block py-2 text-sm font-medium text-makasi-muted hover:text-makasi-ink">المشكلة</a>
+            <a href="#solution" class="mobile-nav-link block py-2 text-sm font-medium text-makasi-muted hover:text-makasi-ink">الحل</a>
+            <a href="#how-it-works" class="mobile-nav-link block py-2 text-sm font-medium text-makasi-muted hover:text-makasi-ink">كيف تعمل المنصة؟</a>
+            <a href="#privacy" class="mobile-nav-link block py-2 text-sm font-medium text-makasi-muted hover:text-makasi-ink">ميزة الخصوصية</a>
+            <a href="#ecosystem" class="mobile-nav-link block py-2 text-sm font-medium text-makasi-muted hover:text-makasi-ink">أكثر من مجرد تطبيق ملابس</a>
+            <a href="#impact" class="mobile-nav-link block py-2 text-sm font-medium text-makasi-muted hover:text-makasi-ink">القيمة التي نقدمها</a>
+            <a href="#join" class="mobile-nav-link block mt-3 text-center py-3 rounded-full bg-makasi-ink text-white text-sm font-semibold hover:bg-makasi-accent transition-colors">الدعوة إلى المشاركة</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             1. HERO SECTION
+        ====================================================================== -->
+        <section id="hero" class="py-16 sm:py-24 lg:py-28 border-b border-makasi-border">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+                    <!-- Text Content -->
+                    <div class="lg:col-span-6 space-y-6 reveal">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-makasi-border text-xs font-en font-medium tracking-wider uppercase text-makasi-accent">
+                            <span class="w-1.5 h-1.5 rounded-full bg-makasi-accent"></span>
+                            مصمم حولك
+                        </div>
+
+                        <div class="space-y-2">
+                            <h1 class="font-editorial text-5xl sm:text-6xl font-semibold tracking-tight text-makasi-ink leading-none">
+                                Makasi
+                            </h1>
+                            <p class="text-3xl sm:text-4xl font-semibold text-makasi-ink leading-none">مقاسي</p>
+                            <p class="font-en text-xs sm:text-sm font-medium text-makasi-accent tracking-wide">
+                                Your Body. Your Style. Your Creation.
+                            </p>
+                        </div>
+
+                        <h2 class="text-2xl sm:text-3xl lg:text-[2rem] font-bold text-makasi-ink leading-snug">
+                            من اختيار ملابسك إلى تصميمها وصناعتها، اجعل الموضة تعبر عنك.
+                        </h2>
+
+                        <p class="text-base sm:text-lg text-makasi-muted leading-relaxed">
+                            منصة تجمع بين تجربة الملابس افتراضياً، والتصميم الشخصي، وخدمات الخياطة والأقمشة، لتمنحك حرية أكبر في اختيار ما ترتديه وصناعته بالطريقة التي تناسبك.
+                        </p>
+
+                        <div class="pt-3 flex flex-wrap items-center gap-4">
+                            <a href="#join" class="px-7 py-3.5 rounded-full bg-makasi-ink text-white text-sm font-semibold hover:bg-makasi-accent transition-colors shadow-sm">
+                                انضم إلى مقاسي
+                            </a>
+                            <a href="#how-it-works" class="px-7 py-3.5 rounded-full bg-white border border-makasi-border text-makasi-ink text-sm font-semibold hover:border-makasi-accent transition-colors">
+                                كيف تعمل المنصة؟
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Image Container (4:3) -->
+                    <div class="lg:col-span-6 reveal relative">
+                        <!-- Soft ambient warm glow behind Hero photograph -->
+                        <div class="pointer-events-none absolute -inset-6 rounded-[36px] bg-gradient-to-tr from-[#B88E5A]/20 via-[#F2ECE4]/60 to-[#A66A4C]/15 blur-2xl -z-10"></div>
+                        <div class="hero-glass-wrap">
+                            <div class="media-frame image-tier-primary">
+                                  <img src="1.jpeg"
+                                      alt="صورة القسم الرئيسي لمقاسي"
+                                     loading="eager">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             2. THE PROBLEM – المشكلة
+        ====================================================================== -->
+        <section id="problem" class="py-20 sm:py-24 border-b border-makasi-border">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-2xl mb-12 reveal">
+                    <span class="inline-block text-xs font-semibold tracking-wider text-makasi-accent mb-3">المشكلة</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-makasi-ink mb-4">
+                        لماذا نحتاج إلى Makasi؟
+                    </h2>
+                    <p class="text-base sm:text-lg text-makasi-muted">
+                        شراء الملابس أو تصميمها لا يزال يواجه مجموعة من التحديات:
+                    </p>
+                </div>
+
+                <div class="reveal mb-8">
+                    <div class="media-frame image-tier-small">
+                            <img src="2.jpeg"
+                                alt="صورة مشكلة اختيار الملابس"
+                             loading="lazy">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Problem 1 -->
+                    <div class="bg-white border border-makasi-border rounded-2xl p-6 sm:p-7 hover:border-makasi-accent/60 transition-colors reveal">
+                        <div class="w-9 h-9 rounded-full bg-makasi-soft text-makasi-accent font-en text-xs font-semibold flex items-center justify-center mb-5">01</div>
+                        <p class="text-makasi-ink leading-relaxed text-[15px]">
+                            <strong class="font-bold">صعوبة إيجاد الملابس المناسبة:</strong> قد لا يجد الشخص تصميماً يعكس ذوقه أو يناسب شكل جسمه وقياساته.
+                        </p>
+                    </div>
+
+                    <!-- Problem 2 -->
+                    <div class="bg-white border border-makasi-border rounded-2xl p-6 sm:p-7 hover:border-makasi-accent/60 transition-colors reveal">
+                        <div class="w-9 h-9 rounded-full bg-makasi-soft text-makasi-accent font-en text-xs font-semibold flex items-center justify-center mb-5">02</div>
+                        <p class="text-makasi-ink leading-relaxed text-[15px]">
+                            <strong class="font-bold">عدم التأكد قبل الشراء:</strong> الصور والمقاسات التقليدية لا تعطي دائماً تصوراً واقعياً عن شكل القطعة على الجسم.
+                        </p>
+                    </div>
+
+                    <!-- Problem 3 -->
+                    <div class="bg-white border border-makasi-border rounded-2xl p-6 sm:p-7 hover:border-makasi-accent/60 transition-colors reveal">
+                        <div class="w-9 h-9 rounded-full bg-makasi-soft text-makasi-accent font-en text-xs font-semibold flex items-center justify-center mb-5">03</div>
+                        <p class="text-makasi-ink leading-relaxed text-[15px]">
+                            <strong class="font-bold">تجربة شراء مرهقة:</strong> التنقل بين المحلات وتجربة العديد من القطع يستغرق وقتاً وجهداً.
+                        </p>
+                    </div>
+
+                    <!-- Problem 4 -->
+                    <div class="bg-white border border-makasi-border rounded-2xl p-6 sm:p-7 hover:border-makasi-accent/60 transition-colors reveal">
+                        <div class="w-9 h-9 rounded-full bg-makasi-soft text-makasi-accent font-en text-xs font-semibold flex items-center justify-center mb-5">04</div>
+                        <p class="text-makasi-ink leading-relaxed text-[15px]">
+                            <strong class="font-bold">صعوبة تنفيذ التصميم الشخصي:</strong> قد يرغب الشخص بقطعة محددة، لكنه لا يعرف أين يجد القماش المناسب أو الخياط الذي يستطيع تنفيذها.
+                        </p>
+                    </div>
+
+                    <!-- Problem 5 -->
+                    <div class="bg-white border border-makasi-border rounded-2xl p-6 sm:p-7 md:col-span-2 lg:col-span-2 hover:border-makasi-accent/60 transition-colors reveal">
+                        <div class="w-9 h-9 rounded-full bg-makasi-soft text-makasi-accent font-en text-xs font-semibold flex items-center justify-center mb-5">05</div>
+                        <p class="text-makasi-ink leading-relaxed text-[15px]">
+                            <strong class="font-bold">تشتت الخدمات:</strong> التصميم والقماش والخياطة خدمات منفصلة، ولا توجد رحلة متكاملة وسهلة تجمعها للمستخدم.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. OUR SOLUTION – الحل
+        ====================================================================== -->
+        <section id="solution" class="py-20 sm:py-24 bg-white border-b border-makasi-border">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-2xl mb-12 reveal">
+                    <span class="inline-block text-xs font-semibold tracking-wider text-makasi-accent mb-3">الحل</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-makasi-ink leading-snug">
+                        Makasi تجمع رحلة الملابس في منصة واحدة.
+                    </h2>
+                </div>
+
+                <!-- Featured Editorial Showcase + 4 Solution Cards -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-6">
+                    <!-- Editorial Visual Showcase -->
+                    <div class="lg:col-span-5 reveal flex">
+                        <div class="w-full h-full min-h-[280px]">
+                            <div class="media-frame image-tier-large w-full h-full">
+                                  <img src="3.jpeg"
+                                      alt="صورة الحل وتخصيص التصميم"
+                                     loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Solution Cards Grid -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Card 1 -->
+                        <div class="bg-makasi-bg border border-makasi-border rounded-2xl p-6 sm:p-7 hover:border-makasi-accent transition-colors reveal">
+                            <h3 class="text-lg font-bold text-makasi-ink mb-2.5">
+                                اعرف مقاسك
+                                <span class="block font-en text-xs text-makasi-accent mt-1">01. Your 3D Avatar</span>
+                            </h3>
+                            <div class="media-frame image-tier-avatar mb-4">
+                                <img src="3 - 1.jpeg"
+                                     alt="صورة الأفاتار ثلاثي الأبعاد"
+                                     loading="lazy">
+                            </div>
+                            <p class="text-makasi-muted leading-relaxed text-[14.5px]">
+                                إنشاء نموذج ثلاثي الأبعاد لجسم المستخدم باستخدام فيديو قصير أو مجموعة قياسات أساسية، مع الاحتفاظ بالنموذج لاستخدامه في التجارب اللاحقة.
+                            </p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-makasi-bg border border-makasi-border rounded-2xl p-6 sm:p-7 hover:border-makasi-accent transition-colors reveal">
+                            <h3 class="text-lg font-bold text-makasi-ink mb-2.5">
+                                جرّب قبل الشراء
+                                <span class="block font-en text-xs text-makasi-accent mt-1">02. Virtual Try-On</span>
+                            </h3>
+                            <p class="text-makasi-muted leading-relaxed text-[14.5px]">
+                                تجربة الملابس على النموذج الافتراضي، مع مراعاة قياسات الجسم وأبعاد القطعة وخصائص القماش، لتقديم تصور أقرب إلى الواقع.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-makasi-bg border border-makasi-border rounded-2xl p-6 sm:p-7 hover:border-makasi-accent transition-colors reveal">
+                            <h3 class="text-lg font-bold text-makasi-ink mb-2.5">
+                                صمّم بطريقتك
+                                <span class="block font-en text-xs text-makasi-accent mt-1">03. Customize &amp; Create</span>
+                            </h3>
+                            <p class="text-makasi-muted leading-relaxed text-[14.5px]">
+                                تخصيص موديلات جاهزة أو ابتكار تصميم جديد من الصفر، مع إمكانية الاستعانة بمصممين ورسامي أزياء ومصممي 3D.
+                            </p>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="bg-makasi-bg border border-makasi-border rounded-2xl p-6 sm:p-7 hover:border-makasi-accent transition-colors reveal">
+                            <h3 class="text-lg font-bold text-makasi-ink mb-2.5">
+                                حوّل تصميمك إلى حقيقة
+                                <span class="block font-en text-xs text-makasi-accent mt-1">04. Make It Real</span>
+                            </h3>
+                            <p class="text-makasi-muted leading-relaxed text-[14.5px]">
+                                ربط المستخدم بمحلات الأقمشة والخياطين ومقدمي خدمات التصميم، وتحويل التصميم إلى طلب قابل للتنفيذ.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. HOW IT WORKS – كيف تعمل المنصة؟
+        ====================================================================== -->
+        <section id="how-it-works" class="py-20 sm:py-24 border-b border-makasi-border">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-2xl mb-14 reveal">
+                    <span class="inline-block text-xs font-semibold tracking-wider text-makasi-accent mb-3">كيف تعمل المنصة؟</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-makasi-ink">
+                        كيف تعمل المنصة؟
+                    </h2>
+                </div>
+
+                <div class="reveal mb-8">
+                    <div class="media-frame image-tier-standard">
+                            <img src="4.jpeg"
+                                alt="صورة خطوات عمل المنصة"
+                             loading="lazy">
+                    </div>
+                </div>
+
+                <!-- 5 Clean Step Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                    <!-- Step 1 -->
+                    <div class="bg-white border border-makasi-border rounded-2xl p-6 flex flex-col justify-between reveal">
+                        <div>
+                            <span class="font-editorial text-2xl text-makasi-accent block mb-4">01</span>
+                            <h3 class="text-base font-bold text-makasi-ink mb-2.5">أنشئ نموذجك الافتراضي</h3>
+                            <p class="text-sm text-makasi-muted leading-relaxed">
+                                سجّل قياسات جسمك مرة واحدة أو استخدم تصوير فيديو لإنشاء نموذج ثلاثي الأبعاد.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white border border-makasi-border rounded-2xl p-6 flex flex-col justify-between reveal">
+                        <div>
+                            <span class="font-editorial text-2xl text-makasi-accent block mb-4">02</span>
+                            <h3 class="text-base font-bold text-makasi-ink mb-2.5">اختر أو صمّم</h3>
+                            <p class="text-sm text-makasi-muted leading-relaxed">
+                                تصفح الملابس الجاهزة، خصّص تفاصيلها، أو ابدأ تصميماً جديداً.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white border border-makasi-border rounded-2xl p-6 flex flex-col justify-between reveal">
+                        <div>
+                            <span class="font-editorial text-2xl text-makasi-accent block mb-4">03</span>
+                            <h3 class="text-base font-bold text-makasi-ink mb-2.5">شاهد التصميم على جسمك</h3>
+                            <p class="text-sm text-makasi-muted leading-relaxed">
+                                عاين الملابس على نموذجك الافتراضي قبل اتخاذ قرار الشراء أو التنفيذ.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-white border border-makasi-border rounded-2xl p-6 flex flex-col justify-between reveal">
+                        <div>
+                            <span class="font-editorial text-2xl text-makasi-accent block mb-4">04</span>
+                            <h3 class="text-base font-bold text-makasi-ink mb-2.5">اختر طريقة التنفيذ</h3>
+                            <p class="text-sm text-makasi-muted leading-relaxed">
+                                اختر القماش والخياط أو المصمم، واستعرض التكلفة والخيارات المتاحة.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="bg-white border border-makasi-border rounded-2xl p-6 flex flex-col justify-between sm:col-span-2 lg:col-span-1 reveal">
+                        <div>
+                            <span class="font-editorial text-2xl text-makasi-accent block mb-4">05</span>
+                            <h3 class="text-base font-bold text-makasi-ink mb-2.5">استلم تصميمك</h3>
+                            <p class="text-sm text-makasi-muted leading-relaxed">
+                                تابع مراحل تنفيذ طلبك حتى الحصول على القطعة النهائية.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. PRIVACY FIRST – ميزة الخصوصية
+        ====================================================================== -->
+        <section id="privacy" class="py-20 sm:py-24 bg-white border-b border-makasi-border">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Privacy Image Container (4:3 with Frosted-Glass Frame) -->
+                    <div class="lg:col-span-5 order-2 lg:order-1 reveal">
+                        <div class="privacy-glass-wrap">
+                            <div class="media-frame image-tier-standard">
+                                  <img src="5.jpeg"
+                                      alt="صورة ميزة الخصوصية"
+                                     loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Text Content -->
+                    <div class="lg:col-span-7 order-1 lg:order-2 space-y-6 reveal">
+                        <div>
+                            <span class="inline-block text-xs font-semibold tracking-wider text-makasi-accent mb-3">
+                                ميزة الخصوصية – <span class="font-en text-[10px]">Privacy First</span>
+                            </span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-makasi-ink mb-2">
+                                بيانات جسمك ملك لك.
+                            </h2>
+                            <p class="font-en text-[10px] text-makasi-accent mb-4">
+                                Your Body Data Belongs to You.
+                            </p>
+                            <p class="text-base sm:text-lg text-makasi-muted leading-relaxed">
+                                لأن إنشاء نموذج الجسم يتطلب بيانات شخصية، نضع الخصوصية ضمن أساسيات تصميم المنصة.
+                            </p>
+                        </div>
+
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3.5 text-[15px] text-makasi-ink leading-relaxed">
+                                <span class="mt-2 w-2 h-2 rounded-full bg-makasi-accent shrink-0"></span>
+                                <span>خيار إنشاء النموذج ومعالجة الفيديو محلياً على الهاتف، دون إرسال الصور أو الفيديو إلى السحابة، عندما يدعم الجهاز ذلك.</span>
+                            </li>
+                            <li class="flex items-start gap-3.5 text-[15px] text-makasi-ink leading-relaxed">
+                                <span class="mt-2 w-2 h-2 rounded-full bg-makasi-accent shrink-0"></span>
+                                <span>خيار المعالجة السحابية مع تطبيق سياسات واضحة لحذف الصور والفيديو بعد استخراج النموذج.</span>
+                            </li>
+                            <li class="flex items-start gap-3.5 text-[15px] text-makasi-ink leading-relaxed">
+                                <span class="mt-2 w-2 h-2 rounded-full bg-makasi-accent shrink-0"></span>
+                                <span>الاحتفاظ بالنموذج ثلاثي الأبعاد والقياسات اللازمة بدلاً من الاحتفاظ بالفيديو الأصلي.</span>
+                            </li>
+                            <li class="flex items-start gap-3.5 text-[15px] text-makasi-ink leading-relaxed">
+                                <span class="mt-2 w-2 h-2 rounded-full bg-makasi-accent shrink-0"></span>
+                                <span>منح المستخدم التحكم في بياناته وإمكانية حذفها.</span>
+                            </li>
+                        </ul>
+
+                        <!-- Privacy Note Box -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-makasi-bg border border-makasi-border text-sm text-makasi-muted leading-relaxed">
+                            هذه أهداف تصميمية للخصوصية يجب التحقق من تطبيقها تقنياً قبل الإعلان عن توافرها في المنتج.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. LOCAL FASHION ECOSYSTEM – أكثر من مجرد تطبيق ملابس
+        ====================================================================== -->
+        <section id="ecosystem" class="py-20 sm:py-24 border-b border-makasi-border">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Ecosystem Text Content -->
+                    <div class="lg:col-span-7 space-y-6 reveal">
+                        <div>
+                            <span class="inline-block text-xs font-semibold tracking-wider text-makasi-accent mb-3">أكثر من مجرد تطبيق ملابس</span>
+                            <span class="block font-editorial text-sm text-makasi-accent/80 mb-1">12</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-makasi-ink mb-4">
+                                نصمم معاً، ونصنع محلياً.
+                            </h2>
+                            <p class="text-base sm:text-lg text-makasi-muted leading-relaxed">
+                                Makasi لا تربط المستخدم بالملابس فقط، بل تفتح المجال أمام منظومة متكاملة من مقدمي الخدمات المحليين:
+                            </p>
+                        </div>
+
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <li class="bg-white border border-makasi-border rounded-xl px-4 py-3.5 text-sm font-medium text-makasi-ink flex items-center gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-makasi-accent shrink-0"></span>
+                                <span>الخياطون وورش الخياطة.</span>
+                            </li>
+                            <li class="bg-white border border-makasi-border rounded-xl px-4 py-3.5 text-sm font-medium text-makasi-ink flex items-center gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-makasi-accent shrink-0"></span>
+                                <span>تجار ومحلات الأقمشة.</span>
+                            </li>
+                            <li class="bg-white border border-makasi-border rounded-xl px-4 py-3.5 text-sm font-medium text-makasi-ink flex items-center gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-makasi-accent shrink-0"></span>
+                                <span>مصممو الأزياء ومصممو الجرافيك و3D.</span>
+                            </li>
+                            <li class="bg-white border border-makasi-border rounded-xl px-4 py-3.5 text-sm font-medium text-makasi-ink flex items-center gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-makasi-accent shrink-0"></span>
+                                <span>أصحاب الحرف اليدوية والتطريز والحياكة.</span>
+                            </li>
+                            <li class="bg-white border border-makasi-border rounded-xl px-4 py-3.5 text-sm font-medium text-makasi-ink flex items-center gap-3 sm:col-span-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-makasi-accent shrink-0"></span>
+                                <span>الوسطاء الذين يساعدون في تنسيق الطلبات والتواصل بين الأطراف.</span>
+                            </li>
+                        </ul>
+
+                        <p class="text-[15px] text-makasi-muted leading-relaxed pt-1">
+                            كما يمكن أن توفر المنصة ملفات التصميم والقياسات ومتطلبات القماش، تمهيداً لربطها بأدوات وبرامج القص والخياطة.
+                        </p>
+                    </div>
+
+                    <!-- Ecosystem Image Container (4:3) -->
+                    <div class="lg:col-span-5 reveal">
+                        <div class="media-frame image-tier-large">
+                               <img src="6.jpeg"
+                                   alt="صورة المنظومة المحلية للموضة"
+                                 loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. OUR IMPACT – القيمة التي نقدمها
+        ====================================================================== -->
+        <section id="impact" class="py-20 sm:py-24 bg-white border-b border-makasi-border">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-2xl mb-12 reveal">
+                    <span class="inline-block text-xs font-semibold tracking-wider text-makasi-accent mb-3">القيمة التي نقدمها</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-makasi-ink">
+                        القيمة التي نقدمها
+                    </h2>
+                </div>
+
+                <div class="reveal mb-8">
+                    <div class="media-frame image-tier-standard">
+                            <img src="7.jpeg"
+                                alt="صورة القيمة التي نقدمها"
+                             loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Two-Column Comparison Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- Column 1: للمستخدم -->
+                    <div class="bg-makasi-bg border border-makasi-border rounded-2xl p-7 sm:p-9 reveal">
+                        <h3 class="text-xl font-bold text-makasi-ink pb-4 mb-6 border-b border-makasi-border flex items-center justify-between">
+                            <span>للمستخدم</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-makasi-accent"></span>
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-[15px] text-makasi-ink">
+                                <svg class="w-4 h-4 text-makasi-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>توفير الوقت والجهد</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-[15px] text-makasi-ink">
+                                <svg class="w-4 h-4 text-makasi-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>تجربة الملابس قبل الشراء</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-[15px] text-makasi-ink">
+                                <svg class="w-4 h-4 text-makasi-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>حرية تخصيص وتصميم الملابس</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-[15px] text-makasi-ink">
+                                <svg class="w-4 h-4 text-makasi-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>الوصول إلى خدمات الخياطة والأقمشة</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-[15px] text-makasi-ink">
+                                <svg class="w-4 h-4 text-makasi-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>الحصول على ملابس تعبر عن ذوقه</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2: للشركات والحرفيين -->
+                    <div class="bg-makasi-bg border border-makasi-border rounded-2xl p-7 sm:p-9 reveal">
+                        <h3 class="text-xl font-bold text-makasi-ink pb-4 mb-6 border-b border-makasi-border flex items-center justify-between">
+                            <span>للشركات والحرفيين</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-makasi-ink"></span>
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-[15px] text-makasi-ink">
+                                <svg class="w-4 h-4 text-makasi-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>الوصول إلى عملاء جدد</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-[15px] text-makasi-ink">
+                                <svg class="w-4 h-4 text-makasi-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>زيادة فرص البيع والطلبات</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-[15px] text-makasi-ink">
+                                <svg class="w-4 h-4 text-makasi-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>تقليل الاعتماد على المعاملات التقليدية</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-[15px] text-makasi-ink">
+                                <svg class="w-4 h-4 text-makasi-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>بناء حضور رقمي وتقييمات</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-[15px] text-makasi-ink">
+                                <svg class="w-4 h-4 text-makasi-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>فرص عمل وتعاون جديدة</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Highlight Note Below Grid -->
+                <div class="p-6 sm:p-7 rounded-2xl bg-makasi-soft border border-makasi-border text-center reveal">
+                    <p class="text-base text-makasi-ink leading-relaxed max-w-3xl mx-auto">
+                        كما يمكن أن تساعد تجربة الملابس الافتراضية متاجر الملابس على تقليل عدم توافق توقعات العملاء مع المنتجات، وبالتالي الحد من بعض عمليات الإرجاع.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             8. JOIN MAKASI – الدعوة إلى المشاركة
+        ====================================================================== -->
+        <section id="join" class="py-20 sm:py-28">
+            <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center reveal">
+                <div class="bg-white border border-makasi-border rounded-3xl p-8 sm:p-14 shadow-sm">
+                    <div class="mb-8">
+                        <div class="media-frame image-tier-compact">
+                               <img src="8.jpeg"
+                                   alt="صورة الدعوة إلى المشاركة"
+                                 loading="lazy">
+                        </div>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-bold text-makasi-ink mb-8">
+                        الدعوة إلى المشاركة
+                    </h2>
+
+                    <div class="space-y-1 mb-8">
+                        <p class="font-en text-xs font-medium text-makasi-accent">The Future of Fashion Is Personal.</p>
+                        <p class="text-base sm:text-lg text-makasi-ink">سواء كنت تبحث عن ملابس تناسبك، أو ترغب في تصميم قطعة خاصة بك، أو كنت خياطاً أو مصمماً أو صاحب محل أقمشة، فإن Makasi تتيح لك أن تكون جزءاً من تجربة جديدة لصناعة الموضة.</p>
+                        <p class="text-base sm:text-lg text-makasi-ink">Makasi –</p>
+                        <p class="text-base sm:text-lg text-makasi-ink">بقولو كول على ذوقك والبس على ذوق الناس</p>
+                        <p class="text-base sm:text-lg text-makasi-ink">بمقاسك الحكي بيختلف وبتلبس على ذوقك</p>
+                    </div>
+
+                    <!-- Interactive Email Join Form -->
+                    <form id="join-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3" novalidate>
+                        <input id="join-email" type="email" required placeholder="البريد الإلكتروني"
+                            class="flex-1 px-5 py-3.5 rounded-full bg-makasi-bg border border-makasi-border text-sm text-makasi-ink placeholder:text-makasi-muted/60 focus:outline-none focus:border-makasi-accent transition-colors text-left"
+                            dir="ltr">
+                        <button type="submit"
+                            class="px-7 py-3.5 rounded-full bg-makasi-ink text-white text-sm font-semibold hover:bg-makasi-accent transition-colors shrink-0">
+                            انضم الآن
+                        </button>
+                    </form>
+
+                    <!-- Client-side Confirmation / Validation Feedback -->
+                    <div id="join-feedback" class="hidden mt-5 text-sm font-medium"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         MINIMAL FOOTER
+    ====================================================================== -->
+    <footer class="border-t border-makasi-border py-8 bg-makasi-bg">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-makasi-muted">
+            <p class="font-medium text-makasi-ink">مقاسي — مصمم حولك</p>
+            <p class="text-xs text-makasi-muted">
+                &copy; <span id="current-year"></span> Makasi
+            </p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         CLIENT-SIDE INTERACTIVITY (Mobile Menu, Scroll Reveal, Join Form)
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Set current year in footer
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // 2. Mobile menu toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            const toggleMenu = (forceClose = false) => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (forceClose || !isHidden) {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                    mobileBtn.setAttribute('aria-expanded', 'false');
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                    mobileBtn.setAttribute('aria-expanded', 'true');
+                }
+            };
+
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', () => toggleMenu());
+            }
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => toggleMenu(true));
+            });
+
+            // 3. Subtle scroll reveal animations using IntersectionObserver
+            const revealElements = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+                revealElements.forEach(el => observer.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('is-visible'));
+            }
+
+            // 4. Join Makasi form client-side confirmation state
+            const joinForm = document.getElementById('join-form');
+            const joinEmail = document.getElementById('join-email');
+            const joinFeedback = document.getElementById('join-feedback');
+
+            if (joinForm) {
+                joinForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = joinEmail.value.trim();
+                    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                    joinFeedback.classList.remove('hidden', 'text-red-600', 'text-makasi-accent-dark');
+
+                    if (!emailPattern.test(email)) {
+                        joinFeedback.textContent = 'يرجى إدخال بريد إلكتروني صحيح.';
+                        joinFeedback.classList.add('text-red-600');
+                        joinEmail.focus();
+                        return;
+                    }
+
+                    joinFeedback.textContent = 'شكراً لانضمامك إلى Makasi. تم تسجيل بريدك الإلكتروني بنجاح.';
+                    joinFeedback.classList.add('text-makasi-accent-dark');
+                    joinForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
