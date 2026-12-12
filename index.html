@@ -727,19 +727,21 @@
                         <p class="text-base sm:text-lg text-makasi-ink">بمقاسك الحكي بيختلف وبتلبس على ذوقك</p>
                     </div>
 
-                    <!-- Interactive Email Join Form -->
-                    <form id="join-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3" novalidate>
-                        <input id="join-email" type="email" required placeholder="البريد الإلكتروني"
-                            class="flex-1 px-5 py-3.5 rounded-full bg-makasi-bg border border-makasi-border text-sm text-makasi-ink placeholder:text-makasi-muted/60 focus:outline-none focus:border-makasi-accent transition-colors text-left"
+                    <!-- Direct Email Contact Info -->
+                    <div class="flex flex-col items-center gap-3">
+                        <p class="text-sm text-makasi-muted">للتواصل والمشاركة عبر البريد الإلكتروني:</p>
+                        <a href="mailto:mai.abboud@innosentra.com"
+                            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-makasi-ink text-white text-sm font-semibold hover:bg-makasi-accent transition-colors"
                             dir="ltr">
-                        <button type="submit"
-                            class="px-7 py-3.5 rounded-full bg-makasi-ink text-white text-sm font-semibold hover:bg-makasi-accent transition-colors shrink-0">
-                            انضم الآن
-                        </button>
-                    </form>
-
-                    <!-- Client-side Confirmation / Validation Feedback -->
-                    <div id="join-feedback" class="hidden mt-5 text-sm font-medium"></div>
+                            mai.abboud@innosentra.com
+                        </a>
+                        <a href="https://wa.me/963939602209" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-green-600 text-white text-sm font-semibold hover:bg-green-700 transition-colors"
+                            dir="ltr"
+                            aria-label="WhatsApp +963939602209">
+                            WhatsApp: +963939602209
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -813,32 +815,6 @@
                 revealElements.forEach(el => observer.observe(el));
             } else {
                 revealElements.forEach(el => el.classList.add('is-visible'));
-            }
-
-            // 4. Join Makasi form client-side confirmation state
-            const joinForm = document.getElementById('join-form');
-            const joinEmail = document.getElementById('join-email');
-            const joinFeedback = document.getElementById('join-feedback');
-
-            if (joinForm) {
-                joinForm.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const email = joinEmail.value.trim();
-                    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-                    joinFeedback.classList.remove('hidden', 'text-red-600', 'text-makasi-accent-dark');
-
-                    if (!emailPattern.test(email)) {
-                        joinFeedback.textContent = 'يرجى إدخال بريد إلكتروني صحيح.';
-                        joinFeedback.classList.add('text-red-600');
-                        joinEmail.focus();
-                        return;
-                    }
-
-                    joinFeedback.textContent = 'شكراً لانضمامك إلى Makasi. تم تسجيل بريدك الإلكتروني بنجاح.';
-                    joinFeedback.classList.add('text-makasi-accent-dark');
-                    joinForm.reset();
-                });
             }
         });
     </script>
